@@ -2,6 +2,11 @@
 
 All notable changes to this project are listed here. The project follows [Semantic Versioning](https://semver.org).
 
+## 0.1.10
+
+- Fixed: on a narrow phone, a row that shows its days as circles no longer pushes the menu button off the edge.
+- New artwork: logo, social image, README graphics, and a demo in an iPhone frame.
+
 ## 0.1.9
 
 - The new schedule dialog no longer picks a device for you. The device field says "Choose a device", and the
@@ -9,7 +14,7 @@ All notable changes to this project are listed here. The project follows [Semant
 - The device list is grouped by type (lights, climate, switches, covers, and so on), A to Z inside each group.
   Searching still shows one list ranked by best match.
 - The editor now slides up when it opens (not when reduced motion is on).
-- New logo, an animated demo, a clearer README and a repository preview image.
+- A clearer README and a repository preview image.
 
 ## 0.1.8
 

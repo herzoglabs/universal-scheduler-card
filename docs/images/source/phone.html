@@ -1,0 +1,47 @@
+<!doctype html><meta charset=utf-8>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{display:inline-block;padding:10px}
+.phone{position:relative;width:417px;height:876px}
+.body{position:absolute;inset:0;border-radius:70px;padding:4px;background:linear-gradient(150deg,#d8d4cd 0%,#8b8781 22%,#c9c5be 48%,#6e6b66 78%,#b7b3ac 100%);box-shadow:0 0 0 1px #0007}
+.bezel{width:100%;height:100%;border-radius:66px;background:#050505;padding:9px}
+.screen{position:relative;width:100%;height:100%;border-radius:57px;overflow:hidden;background:#000}
+iframe{border:0;width:393px;height:852px;display:block}
+.btn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#6e6b66,#bdb9b2)}
+.island{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:5}
+.island::after{content:"";position:absolute;right:14px;top:11px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a3550,#0b0f1c 70%)}
+.sb{position:absolute;top:0;left:0;right:0;height:58px;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:6px 38px 0 52px;font:600 17px/1 "Liberation Sans",Arial,sans-serif;pointer-events:none}
+.sb .r{display:flex;gap:7px;align-items:center}
+.home{position:absolute;bottom:8px;left:50%;width:138px;height:5px;margin-left:-69px;border-radius:3px;z-index:5}
+</style>
+<div class=phone id=ph>
+ <i class=btn style="left:-3px;top:140px;height:30px"></i><i class=btn style="left:-3px;top:196px;height:56px"></i><i class=btn style="left:-3px;top:266px;height:56px"></i><i class=btn style="right:-3px;top:230px;height:90px;background:linear-gradient(90deg,#bdb9b2,#6e6b66)"></i>
+ <div class=body><div class=bezel><div class=screen>
+  <div class=island></div>
+  <div class=sb id=sb><span>9:41</span><span class=r>
+   <svg width=19 height=12 viewBox="0 0 19 12"><g fill="currentColor"><rect x=0 y=8 width=3 height=4 rx=.8 /><rect x=5 y=5.5 width=3 height=6.5 rx=.8 /><rect x=10 y=3 width=3 height=9 rx=.8 /><rect x=15 y=0 width=3 height=12 rx=.8 /></g></svg>
+   <svg width=17 height=12 viewBox="0 0 17 12"><path fill="currentColor" d="M8.5 2.3c2.3 0 4.4.9 6 2.4l1-1.1A10.4 10.4 0 0 0 8.5.8C5.7.8 3.2 1.9 1.4 3.6l1 1.1a8.9 8.9 0 0 1 6.100-2.400zm0 3.300c1.4 0 2.700.5 3.700 1.400l1-1.100a7.500 7.500 0 0 0-9.500 0l1 1.100c1-.9 2.300-1.400 3.800-1.400zm0 3.300c.6 0 1.200.2 1.600.6L8.500 11.300 6.900 9.500c.4-.4 1-.6 1.600-.6z"/></svg>
+   <svg width=27 height=13 viewBox="0 0 27 13"><rect x=.5 y=.5 width=22 height=12 rx=3.800 fill="none" stroke="currentColor" opacity=".45"/><rect x=2 y=2 width=19 height=9 rx=2.400 fill="currentColor"/><rect x=24 y=4.200 width=2 height=4.600 rx=1 fill="currentColor" opacity=".5"/></svg>
+  </span></div>
+  <iframe id=fr></iframe>
+  <div class=home id=hm></div>
+ </div></div></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);const theme=q.get('theme')||'dark';
+document.getElementById('fr').src='/dev/index.html?theme='+theme+(q.get('seed')==='0'?'&seed=0':'');
+const c=theme==='dark'?'#fff':'#111';
+document.getElementById('sb').style.color=c;document.getElementById('hm').style.background=c;
+
+if(q.get('stage')){
+ const st=document.createElement('style');
+ st.textContent='html{background:#070a1c}body{display:block;width:500px;height:960px;padding:0;position:relative;overflow:hidden}.phone{position:absolute;left:41px;top:52px;filter:drop-shadow(0 30px 40px #000a)}#bg{position:absolute;inset:0;display:flex}#bg i{flex:1}#bgf{position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#070a1ce6 100%)}';
+ document.head.append(st);
+ const stops=[[3,'#10154a'],[5,'#3a2a7a'],[6.2,'#c9477f'],[6.9,'#ff7a59'],[8,'#ffb27a'],[10,'#ffdcaa']];
+ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const at=h=>{for(let i=0;i<stops.length-1;i++){const[a,ca]=stops[i],[b,cb]=stops[i+1];if(h>=a&&h<=b){const t=(h-a)/(b-a);return hex(ca).map((v,k)=>Math.round(v+(hex(cb)[k]-v)*t));}}return hex('#ffdcaa');};
+ const bg=document.createElement('div');bg.id='bg';
+ for(let i=0;i<14;i++){const e=document.createElement('i');e.style.background='rgb('+at(3+i*0.5)+')';bg.append(e);}
+ const f=document.createElement('div');f.id='bgf';document.body.prepend(f);document.body.prepend(bg);
+}
+</script>

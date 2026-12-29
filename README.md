@@ -24,17 +24,15 @@ does all the scheduling, so your schedules keep working even if you remove the c
 without writing automations or YAML.
 
 <p align="center">
-  <img src="docs/images/demo.gif" alt="Creating a schedule: the editor slides up, the time wheel spins to 6:30 am, a device is found by search, weekdays are chosen, and the schedule is saved into the list" width="300">
+  <img src="docs/images/hero.png" alt="A day drawn as bands from midnight to midnight, with the card on four iPhones: a 6:30 am lamp schedule being set, the device picker, climate settings and the schedule list, and markers on the day for 06:30, 07:30, 20:00 and 22:30" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/images/list-light.png" alt="The schedule list" width="260">
-  <img src="docs/images/editor-light.png" alt="The schedule editor" width="260">
-  <img src="docs/images/device-search.png" alt="Searching for a device" width="260">
+  <img src="docs/images/hero-desktop.png" alt="The card on a desktop dashboard in a browser window: three cards side by side, one for all schedules, one for a single climate device and one for lights and plugs" width="100%">
 </p>
+
 <p align="center">
-  <img src="docs/images/list-dark.png" alt="The schedule list in a dark theme" width="260">
-  <img src="docs/images/editor-dark.png" alt="The schedule editor in a dark theme" width="260">
+  <img src="docs/images/demo.gif" alt="Creating a schedule on an iPhone: the editor slides up, the time wheel spins to 6:30 am, a device is found by search, weekdays are chosen, and the schedule is saved into the list" width="300">
 </p>
 
 <sub>Screenshots use made-up devices from the development page.</sub>

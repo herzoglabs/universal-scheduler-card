@@ -1,6 +1,6 @@
 {
   "name": "universal-scheduler-card",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "A friendly Lovelace card for the Scheduler component by nielsfaber",
   "private": true,
   "type": "module",
