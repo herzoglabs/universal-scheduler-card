@@ -1953,3 +1953,42 @@ button {
   color: var(--secondary-text-color);
   flex-shrink: 0;
 }
+
+.usc-placeholder {
+  color: var(--secondary-text-color);
+}
+.usc-grp-h {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--secondary-text-color);
+  padding: 12px 16px 4px;
+}
+.usc-grp:first-child .usc-grp-h {
+  padding-top: 4px;
+}
+
+/* The editor slides up over a fading backdrop the first time it opens. */
+.usc-scrim.enter {
+  animation: usc-fade 0.18s ease-out;
+}
+.usc-dialog.enter {
+  animation: usc-rise 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes usc-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes usc-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .usc-scrim.enter,
+  .usc-dialog.enter {
+    animation: none;
+  }
+}

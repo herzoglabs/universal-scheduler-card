@@ -69,7 +69,6 @@ import { parseYamlLite, stringifyYamlLite } from "./yaml-lite";
 
 type Sub = "" | "cond" | "extra" | "custom" | "device";
 const DEVICE_LIMIT = 80;
-const FIRST_CHOICE = ["light", "switch", "climate", "cover", "fan", "input_boolean"];
 const COMMON_SERVICES = [
   "light.turn_on",
   "light.turn_off",
@@ -104,6 +103,21 @@ const DOMAIN_LABEL: Record<string, string> = {
   input_select: "Selects",
   humidifier: "Humidifiers",
 };
+
+/** The order the device types are listed in when browsing. Anything not listed follows, A to Z. */
+const GROUP_ORDER = [
+  "Lights",
+  "Climate",
+  "Switches",
+  "Covers",
+  "Fans",
+  "Humidifiers",
+  "Water heaters",
+  "Media players",
+  "Scenes",
+  "Scripts",
+  "Automations",
+];
 
 /** The new / edit schedule dialog. Shown in the top layer by the card (see ui/layer.ts). Fires `usc-close` and `usc-saved`. */
 export class UscEditor extends LitElement {
@@ -199,8 +213,9 @@ export class UscEditor extends LitElement {
         this.m = modelFromSchedule(this.schedule, this.states);
         if (this.m.draft.mode === "weekly") this.lastDays = [...this.m.draft.days];
       } else {
+        // Nothing is chosen for you, unless the card is for one device (then there is no choice to make).
         const entity =
-          this.entities.find((e) => FIRST_CHOICE.includes(domainOf(e))) ?? this.entities[0] ?? "";
+          this.config.entity || this.entities.length === 1 ? (this.entities[0] ?? "") : "";
         this.m = newModel(entity, this.states, { kind: "clock", minutes: this.defaultMinutes() });
       }
       this.initial = this.snapshot();
@@ -355,10 +370,12 @@ export class UscEditor extends LitElement {
         : html`${at}${dev}${what}${days}`;
     const dup = this.issues.some((i) => i.code === "duplicate-time");
     const sm = this.summary();
-    return html`<div class="usc-scrim" @click=${(e: Event) => {
+    const enter = !this.entered; // slide in only the first time, not when coming back from a sub page
+    this.entered = true;
+    return html`<div class=${enter ? "usc-scrim enter" : "usc-scrim"} @click=${(e: Event) => {
       if (e.target === e.currentTarget) void this.close();
     }}>
-      <div class="usc-dialog" role="dialog" aria-modal="true" aria-label=${title}>
+      <div class=${enter ? "usc-dialog enter" : "usc-dialog"} role="dialog" aria-modal="true" aria-label=${title}>
         <div class="usc-grab"></div>
         <div class="usc-dh">
           <button class="usc-iconbtn" aria-label="Close" @click=${() => this.close()}>${icon("close")}</button>
@@ -539,11 +556,12 @@ export class UscEditor extends LitElement {
   /* ---- Device */
   private renderDevice() {
     return html`<div class="usc-field"><label class="usc-label" for="dev">Device</label>
-      <div class="usc-select-wrap lead">${icon(iconFor(this.states, this.m.entity, this.m.choices[0] ?? null), "lead-i")}
+      <div class="usc-select-wrap lead">${icon(this.m.entity ? iconFor(this.states, this.m.entity, this.m.choices[0] ?? null) : "plus", "lead-i")}
         <button class="usc-select usc-pickbtn" id="dev" @click=${() => this.openDevicePage()}>
-          <span class="nm">${friendlyName(this.states, this.m.entity)}</span></button>${icon("search")}</div></div>`;
+          ${this.m.entity ? html`<span class="nm">${friendlyName(this.states, this.m.entity)}</span>` : html`<span class="nm usc-placeholder">Choose a device</span>`}</button>${icon("search")}</div></div>`;
   }
 
+  private entered = false;
   private devQuery = "";
 
   private openDevicePage(): void {
@@ -574,13 +592,42 @@ export class UscEditor extends LitElement {
       .sort((a, b) => rank(a) - rank(b) || name(a).localeCompare(name(b)));
   }
 
+  /** Groups by device type for browsing: common types first, the rest A to Z; A to Z inside each group. */
+  private groupDevices(list: string[]): [string, string[]][] {
+    const by = new Map<string, string[]>();
+    for (const e of list) {
+      const label = DOMAIN_LABEL[domainOf(e)] ?? domainOf(e);
+      by.set(label, [...(by.get(label) ?? []), e]);
+    }
+    const rank = (l: string) => {
+      const i = GROUP_ORDER.indexOf(l);
+      return i < 0 ? GROUP_ORDER.length : i;
+    };
+    const name = (e: string) => friendlyName(this.states, e);
+    return [...by.entries()]
+      .sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]))
+      .map(([l, items]) => [l, items.sort((a, b) => name(a).localeCompare(name(b)))]);
+  }
+
   private renderDevicePage() {
     const found = this.deviceMatches(this.devQuery);
-    const shown = found.slice(0, DEVICE_LIMIT);
+    const browsing = !this.devQuery.trim();
+    const shown = found.slice(0, browsing ? DEVICE_LIMIT * 4 : DEVICE_LIMIT);
     const pick = (e: string) => {
       if (e !== this.m.entity) this.edit((m) => setEntity(m, e, this.states));
       this.sub = "";
     };
+    const row = (
+      e: string,
+    ) => html`<button class="o usc-devrow" role="option" aria-selected=${e === this.m.entity} @click=${() => pick(e)}>
+                ${icon(iconFor(this.states, e, null))}<span class="tx"><span class="nm">${friendlyName(this.states, e)}</span><span class="id">${e}</span></span>
+                ${e === this.m.entity ? icon("check", "ck") : browsing ? nothing : html`<span class="kind">${DOMAIN_LABEL[domainOf(e)] ?? domainOf(e)}</span>`}</button>`;
+    const list = browsing
+      ? this.groupDevices(shown).map(
+          ([label, items]) =>
+            html`<div class="usc-grp" role="group" aria-label=${label}><div class="usc-grp-h">${label}</div>${items.map(row)}</div>`,
+        )
+      : shown.map(row);
     return html`<div class="usc-field"><div class="usc-select-wrap lead">${icon("search", "lead-i")}
         <input class="usc-input" id="devq" type="search" placeholder="Search devices" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search devices"
           style="padding-left:52px" .value=${this.devQuery}
@@ -590,13 +637,7 @@ export class UscEditor extends LitElement {
           }}></div></div>
       ${
         shown.length
-          ? html`<div class="usc-opts" role="listbox" aria-label="Devices">${shown.map(
-              (
-                e,
-              ) => html`<button class="o usc-devrow" role="option" aria-selected=${e === this.m.entity} @click=${() => pick(e)}>
-                ${icon(iconFor(this.states, e, null))}<span class="tx"><span class="nm">${friendlyName(this.states, e)}</span><span class="id">${e}</span></span>
-                ${e === this.m.entity ? icon("check", "ck") : html`<span class="kind">${DOMAIN_LABEL[domainOf(e)] ?? domainOf(e)}</span>`}</button>`,
-            )}</div>
+          ? html`<div class="usc-opts" role="listbox" aria-label="Devices">${list}</div>
             ${found.length > shown.length ? html`<div class="usc-help">Showing ${shown.length} of ${found.length}. Keep typing to narrow it down.</div>` : nothing}`
           : html`<div class="usc-banner">${icon("info")}<span>No device matches “${this.devQuery}”. Search by name, by entity id such as light.kitchen, or by type such as lights.</span></div>`
       }`;
@@ -606,6 +647,7 @@ export class UscEditor extends LitElement {
   private renderWhat() {
     const caps = this.caps;
     const name = friendlyName(this.states, this.m.entity);
+    if (!this.m.entity && !this.m.raw) return nothing; // what it can do depends on the device
     if (this.m.raw) {
       return html`<div class="usc-field"><div class="usc-label">What should it do?</div>
         <div class="usc-card2"><div class="hd">${icon("code", "s20")}<div class="grow"><div class="usc-lab">Made outside this card</div><div class="sent">The actions are kept exactly as they are. You can still change the times, days and name.</div></div></div></div></div>`;
@@ -908,6 +950,7 @@ export class UscEditor extends LitElement {
     const first = this.order[0] ?? 0;
     const sl = this.m.draft.slots[first];
     const c = this.m.choices[first];
+    if (!this.m.entity && !this.m.raw) return "Choose a device";
     const what = this.m.custom
       ? this.m.custom.service
       : c
@@ -932,7 +975,8 @@ export class UscEditor extends LitElement {
         ? ` · ${d.startDate ? shortDate(d.startDate) : "…"} – ${d.endDate ? shortDate(d.endDate) : "…"}`
         : "";
     const skip = this.config.guards.some((g) => hasGuard(this.m, g)) ? " · skip rule on" : "";
-    const dev = this.config.entity ? "" : `${friendlyName(this.states, this.m.entity)} · `;
+    const dev =
+      this.config.entity || !this.m.entity ? "" : `${friendlyName(this.states, this.m.entity)} · `;
     return { a, b: `${dev}${days}${range}${skip}` };
   }
 

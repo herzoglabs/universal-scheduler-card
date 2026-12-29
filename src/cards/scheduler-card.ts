@@ -4,7 +4,6 @@ import { type SchedulerStore, type StoreState, storeFor } from "../api/store";
 import {
   CONTROLLABLE,
   CUSTOM_START,
-  capsOf,
   devicesOf,
   domainOf,
   groupOf,

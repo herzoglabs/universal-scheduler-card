@@ -1,13 +1,31 @@
-# Universal Scheduler Card
+<p align="center">
+  <img src="docs/images/logo.svg" alt="Universal Scheduler Card logo" width="120">
+</p>
 
-[![CI](https://github.com/michh88/universal-scheduler-card/actions/workflows/ci.yml/badge.svg)](https://github.com/michh88/universal-scheduler-card/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![HACS: Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz)
+<h1 align="center">Universal Scheduler Card</h1>
 
-A Lovelace card for [Home Assistant](https://www.home-assistant.io) that makes schedules easy to create, read and
-change. It is a friendly front end for the
-[Scheduler component](https://github.com/nielsfaber/scheduler-component) by Niels Faber, which does all the
-scheduling.
+<p align="center"><b>A friendly Home Assistant schedule card.</b> Create and manage schedules for lights, climate,
+covers, switches, fans, scenes and more, on any dashboard, in plain language.</p>
+
+<p align="center">
+  <a href="https://github.com/michh88/universal-scheduler-card/actions/workflows/ci.yml"><img src="https://github.com/michh88/universal-scheduler-card/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/michh88/universal-scheduler-card/releases/latest"><img src="https://img.shields.io/github/v/release/michh88/universal-scheduler-card" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS: Custom repository"></a>
+</p>
+
+Universal Scheduler Card is a custom [Lovelace](https://www.home-assistant.io/dashboards/) card for
+[Home Assistant](https://www.home-assistant.io) that makes it easy to **schedule devices**: turn lights on at
+sunset, set the heating for weekday mornings, close the blinds at night, run a scene or script at a set time. It is
+a front end for the [Scheduler component](https://github.com/nielsfaber/scheduler-component) by Niels Faber, which
+does all the scheduling, so your schedules keep working even if you remove the card.
+
+**Good for you if** you want a home schedule that family members can read and change from a phone or wall tablet,
+without writing automations or YAML.
+
+<p align="center">
+  <img src="docs/images/demo.gif" alt="Creating a schedule: the editor slides up, the time wheel spins to 6:30 am, a device is found by search, weekdays are chosen, and the schedule is saved into the list" width="300">
+</p>
 
 <p align="center">
   <img src="docs/images/list-light.png" alt="The schedule list" width="260">
@@ -28,6 +46,15 @@ scheduling.
 - It adds **no** helpers, automations, scripts, services or integrations, and it never edits files in your
   Home Assistant configuration.
 - Schedules you make live in the Scheduler component. They are your data and stay there if you remove the card.
+
+## Why use it
+
+- **Anyone can read it.** "Turn on at 6:30 am · Mon to Fri · next run tomorrow", not cron fields or YAML.
+- **One card for every device type.** Lights, climate, covers, switches, fans, scenes and scripts in one list,
+  with search across all of them.
+- **Built on the standard Scheduler component.** Schedules are stored by the component, not by the card.
+  Nothing extra is added to Home Assistant, and nothing is left behind if you uninstall.
+- **Designed for the dashboard.** Light and dark themes, phone and tablet layouts, undo for deletes.
 
 ## Features
 
@@ -59,7 +86,7 @@ scheduling.
 
 ## Requirements
 
-- Home Assistant **2024.11** or newer (the Scheduler component's own minimum).
+- Home Assistant **2024.11** or newer (the Scheduler component's own minimum). Last checked on **2026.12.4**.
 - The [Scheduler component](https://github.com/nielsfaber/scheduler-component) installed and set up
   (version 3.3.9 was used for testing).
 - A current browser. The editor uses the browser's popover feature so it can sit above Home Assistant's
@@ -178,6 +205,26 @@ npm run dev       # open /dev/index.html: the real card on a fake Home Assistant
 
 The dev page and the tests use a mock Home Assistant and Scheduler. See [CONTRIBUTING.md](CONTRIBUTING.md) and
 [docs/how-it-works.md](docs/how-it-works.md).
+
+## Frequently asked questions
+
+**Do I need the Scheduler component?** Yes. This card only creates and edits schedules; the
+[Scheduler component](https://github.com/nielsfaber/scheduler-component) (installed from HACS) runs them.
+
+**Is this the same as the Scheduler card?** No. It is an independent card that reads and writes the same
+schedules, so you can use both side by side. Schedules made in either one show up in the other.
+
+**Can I schedule a thermostat, heater or air conditioner?** Yes. Climate devices offer mode, target temperature
+and fan mode, based on what the device supports.
+
+**Can I schedule lights at sunrise or sunset?** Yes, with an optional offset (for example 30 minutes before
+sunset).
+
+**Does it work with the Home Assistant Companion app and wall tablets?** Yes, in any current browser or the
+app. It uses the same dashboard system as every other card.
+
+**Where are my schedules stored?** In the Scheduler component, inside your Home Assistant. Removing the card
+does not delete them.
 
 ## Credits
 

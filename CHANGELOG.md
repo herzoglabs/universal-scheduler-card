@@ -2,6 +2,15 @@
 
 All notable changes to this project are listed here. The project follows [Semantic Versioning](https://semver.org).
 
+## 0.1.9
+
+- The new schedule dialog no longer picks a device for you. The device field says "Choose a device", and the
+  actions, the summary and Save appear once you pick one. A card locked to one device still has it selected.
+- The device list is grouped by type (lights, climate, switches, covers, and so on), A to Z inside each group.
+  Searching still shows one list ranked by best match.
+- The editor now slides up when it opens (not when reduced motion is on).
+- New logo, an animated demo, a clearer README and a repository preview image.
+
 ## 0.1.8
 
 - The card now takes its background, border and blur from Home Assistant's own card, so themes with see-through (glass) cards apply. Dialogs and menus use the theme's dialog colour.

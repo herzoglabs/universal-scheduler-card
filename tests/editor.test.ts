@@ -323,3 +323,44 @@ describe("the device search", () => {
     expect((ed as unknown as { m: { entity: string } }).m.entity).toBe("switch.garden");
   });
 });
+
+describe("choosing a device", () => {
+  it("starts with no device chosen: no actions, Save disabled, until one is picked", async () => {
+    const { ed, root, click, saveBtn } = await openNew();
+    const m = () => (ed as unknown as { m: { entity: string } }).m;
+    expect(m().entity).toBe("");
+    expect(root.querySelector("#dev .nm")?.textContent).toBe("Choose a device");
+    expect(root.querySelector(".usc-chip")).toBeNull();
+    expect(root.textContent).not.toContain("What should it do?");
+    expect(saveBtn().disabled).toBe(true);
+    await click("#dev");
+    await click(".usc-devrow");
+    expect(m().entity).not.toBe("");
+    expect(root.textContent).toContain("What should it do?");
+    expect(saveBtn().disabled).toBe(false);
+  });
+
+  it("keeps the device when the card is locked to one device", async () => {
+    const { ed } = await openNew({ entity: "switch.garden" });
+    expect((ed as unknown as { m: { entity: string } }).m.entity).toBe("switch.garden");
+  });
+
+  it("groups the list by type, common types first and A to Z inside, and goes flat when searching", async () => {
+    const { ed, click } = await openNew();
+    await click("#dev");
+    const root = ed.shadowRoot as ShadowRoot;
+    const heads = () => [...root.querySelectorAll(".usc-grp-h")].map((h) => h.textContent);
+    const h = heads();
+    expect(h.length).toBeGreaterThan(1);
+    expect(h[0]).toBe("Lights");
+    const names = [...root.querySelectorAll(".usc-grp:first-child .usc-devrow .nm")].map(
+      (n) => n.textContent ?? "",
+    );
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+    const q = root.querySelector("#devq") as HTMLInputElement;
+    q.value = "light";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    await ed.updateComplete;
+    expect(heads()).toHaveLength(0);
+  });
+});

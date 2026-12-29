@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Universal Scheduler Card">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="0" x2="448" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6D5BFF"/>
+      <stop offset="1" stop-color="#12B5CB"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="18%" r="80%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
+    <circle cx="256.0" cy="106.0" r="40" fill="#FFC857" opacity=".28"/><circle cx="256.0" cy="106.0" r="24" fill="#FFC857"/>
+  <circle cx="373.3" cy="162.5" r="17" fill="#fff" opacity=".92"/>
+  <circle cx="402.2" cy="289.4" r="17" fill="#fff" opacity=".92"/>
+  <circle cx="321.1" cy="391.1" r="17" fill="#fff" opacity=".92"/>
+  <circle cx="190.9" cy="391.1" r="17" fill="#fff" opacity=".92"/>
+  <circle cx="109.8" cy="289.4" r="17" fill="#fff" opacity=".92"/>
+  <circle cx="138.7" cy="162.5" r="17" fill="#fff" opacity=".92"/>
+  <path d="M256 256V150M256 256l62 36" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="17" fill="#fff"/>
+  <circle cx="256" cy="256" r="7" fill="#6D5BFF"/>
+</svg>
