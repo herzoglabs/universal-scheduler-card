@@ -32,7 +32,7 @@ without writing automations or YAML.
 </p>
 
 <p align="center">
-  <img src="docs/images/demo.gif" alt="Creating a schedule on an iPhone: the editor slides up, the time wheel spins to 6:30 am, a device is found by search, weekdays are chosen, and the schedule is saved into the list" width="300">
+  <img src="docs/images/demo.gif" alt="Creating a schedule on an iPhone, with the big time and a marker on a 24-hour axis following the wheel: the editor slides up, the time wheel spins to 6:30 am, a device is found by search, weekdays are chosen, and the schedule is saved into the list" width="320">
 </p>
 
 <sub>Screenshots use made-up devices from the development page.</sub>
@@ -131,6 +131,9 @@ type: custom:universal-scheduler-card
 | `title` | none | A title above the list. |
 | `entity` | none | Lock the card to **one device**. Only its schedules are shown and new ones are for it. |
 | `entities` | none | Show only schedules for **these devices** (a list). Use either `entity` or `entities`. |
+| `title_size` | `regular` | Size of the title: `small`, `regular`, `large` or `custom`. |
+| `title_px` | `22` | Title size in pixels (12 to 48), used when `title_size` is `custom`. |
+| `text_size` | `regular` | Size of the text in the list: `small`, `regular` or `large`. |
 | `row_style` | `classic` | `classic`, `one_line` or `alarm`. |
 | `days` | `smart` | How days are shown on each row: `smart` (words, circles for custom days), `circles` or `text`. |
 | `show_next_run` | `true` | Show when each schedule next runs. |

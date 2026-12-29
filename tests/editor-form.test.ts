@@ -109,3 +109,15 @@ describe("card settings: skip rule", () => {
     el.remove();
   });
 });
+
+describe("size settings in the form", () => {
+  it("round-trip, and only ask for pixels when the title size is custom", () => {
+    const c = normalizeConfig({ title_size: "custom", title_px: 30, text_size: "large" });
+    expect(fromFormData(toFormData(c), c)).toEqual(c);
+    const look = (size: string) => JSON.stringify(schema({ ...toFormData(c), title_size: size }));
+    expect(look("custom")).toContain("title_px");
+    expect(look("large")).not.toContain("title_px");
+    const preset = fromFormData({ ...toFormData(c), title_size: "large" }, c);
+    expect(preset.title_size).toBe("large");
+  });
+});

@@ -12,6 +12,9 @@ export interface FormData {
   scope: "all" | "some" | "one";
   entity: string;
   entities: string[];
+  title_size: string;
+  title_px: number;
+  text_size: string;
   row_style: string;
   days: string;
   show_next_run: boolean;
@@ -33,6 +36,9 @@ export function toFormData(c: CardConfig): FormData {
     scope: c.entity ? "one" : c.entities && c.entities.length > 0 ? "some" : "all",
     entity: c.entity ?? "",
     entities: c.entities ?? [],
+    title_size: c.title_size,
+    title_px: c.title_px,
+    text_size: c.text_size,
     row_style: c.row_style,
     days: c.days,
     show_next_run: c.show_next_run,
@@ -55,6 +61,9 @@ export function fromFormData(d: FormData, prev: CardConfig): CardConfig {
     ...(d.title.trim() ? { title: d.title.trim() } : {}),
     ...(d.scope === "one" && d.entity ? { entity: d.entity } : {}),
     ...(d.scope === "some" && d.entities.length > 0 ? { entities: d.entities } : {}),
+    title_size: d.title_size,
+    ...(d.title_size === "custom" ? { title_px: Number(d.title_px) } : {}),
+    text_size: d.text_size,
     row_style: d.row_style,
     days: d.days,
     show_next_run: d.show_next_run,
@@ -105,6 +114,33 @@ export function schema(d: FormData) {
       title: "Look",
       iconPath: "",
       schema: [
+        {
+          name: "title_size",
+          selector: sel([
+            { value: "small", label: "Small" },
+            { value: "regular", label: "Regular" },
+            { value: "large", label: "Large" },
+            { value: "custom", label: "Custom" },
+          ]),
+        },
+        ...(d.title_size === "custom"
+          ? [
+              {
+                name: "title_px",
+                selector: {
+                  number: { min: 12, max: 48, step: 1, mode: "box", unit_of_measurement: "px" },
+                },
+              },
+            ]
+          : []),
+        {
+          name: "text_size",
+          selector: sel([
+            { value: "small", label: "Small" },
+            { value: "regular", label: "Regular" },
+            { value: "large", label: "Large" },
+          ]),
+        },
         {
           name: "row_style",
           selector: sel([
@@ -190,6 +226,9 @@ export const LABELS: Record<string, string> = {
   scope: "This card shows",
   entity: "Device",
   entities: "Devices",
+  title_size: "Title size",
+  title_px: "Title size in pixels",
+  text_size: "Text size in the list",
   row_style: "Row style",
   days: "Days on each row",
   show_next_run: "Show the next run",

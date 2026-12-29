@@ -42,3 +42,29 @@ describe("card config", () => {
     expect(() => normalizeConfig(null)).toThrow(/missing/);
   });
 });
+
+describe("size options", () => {
+  it("default to regular, which sets no style at all", async () => {
+    const { sizeStyle } = await import("../src/cards/config");
+    const c = normalizeConfig({});
+    expect(c).toMatchObject({ title_size: "regular", title_px: 22, text_size: "regular" });
+    expect(sizeStyle(c)).toBe("");
+  });
+  it("turn presets and a custom pixel size into CSS variables", async () => {
+    const { sizeStyle } = await import("../src/cards/config");
+    expect(sizeStyle(normalizeConfig({ title_size: "small", text_size: "small" }))).toBe(
+      "--usc-title-size:16px;--usc-text-zoom:0.9;",
+    );
+    expect(sizeStyle(normalizeConfig({ title_size: "large", text_size: "large" }))).toBe(
+      "--usc-title-size:28px;--usc-text-zoom:1.1;",
+    );
+    expect(sizeStyle(normalizeConfig({ title_size: "custom", title_px: 34 }))).toBe(
+      "--usc-title-size:34px;",
+    );
+  });
+  it("say what is wrong in plain words", () => {
+    expect(() => normalizeConfig({ title_size: "huge" })).toThrow(/title_size/);
+    expect(() => normalizeConfig({ text_size: "tiny" })).toThrow(/text_size/);
+    expect(() => normalizeConfig({ title_size: "custom", title_px: 80 })).toThrow(/12 to 48/);
+  });
+});

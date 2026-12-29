@@ -33,7 +33,32 @@ document.getElementById('fr').src='/dev/index.html?theme='+theme+(q.get('seed')=
 const c=theme==='dark'?'#fff':'#111';
 document.getElementById('sb').style.color=c;document.getElementById('hm').style.background=c;
 
-if(q.get('stage')){
+if(q.get('stage')==='2'){
+ const st=document.createElement('style');
+ st.textContent=`@font-face{font-family:Brico;font-weight:800;src:url(fonts/bricolage-800.ttf)}@font-face{font-family:Mono;font-weight:400;src:url(fonts/jbmono-400.ttf)}@font-face{font-family:Mono;font-weight:600;src:url(fonts/jbmono-600.ttf)}
+ html{background:#070a1c}body{display:block;width:600px;height:1100px;padding:0;position:relative;overflow:hidden}
+ #bg{position:absolute;left:0;top:0;width:600px;height:1000px;display:flex}#bg i{flex:1}#bgf{position:absolute;left:0;top:0;width:600px;height:1000px;background:linear-gradient(180deg,#0000 40%,#070a1ccc 100%)}
+ #clip{position:absolute;left:0;top:0;width:600px;height:1000px;overflow:hidden}.phone{position:absolute;left:91px;top:236px;filter:drop-shadow(0 30px 40px #000a)}
+ #num{position:absolute;left:24px;top:14px;font:800 218px/1 Brico,sans-serif;letter-spacing:-.055em;color:#fff6e8;white-space:nowrap}#num small{font-size:56px;letter-spacing:0;margin-left:10px;font-weight:800}
+ #axis{position:absolute;left:0;top:1000px;width:600px;height:100px;background:#070a1c}#axis .line{position:absolute;left:0;right:0;top:44px;height:2px;background:#fff6e822}
+ .tk{position:absolute;top:38px;width:2px;height:14px;background:#fff6e844}.tk.h3{height:24px;top:33px;background:#fff6e899}.lb{position:absolute;top:66px;font:400 14px Mono,monospace;color:#fff6e888;transform:translateX(-50%)}
+ #pin{position:absolute;top:36px;width:18px;height:18px;margin-left:-8px;border-radius:50%;background:#ffb23e;box-shadow:0 0 0 6px #ffb23e33}#pt{position:absolute;top:8px;font:600 18px Mono,monospace;color:#ffd58a;white-space:nowrap}`;
+ document.head.append(st);
+ const stops=[[0,'#080b28'],[3,'#10154a'],[5,'#3a2a7a'],[6.2,'#c9477f'],[6.9,'#ff7a59'],[8,'#ffb27a'],[10,'#ffdcaa'],[12,'#f6e6c4'],[14,'#ffdcaa'],[16.5,'#ffb27a'],[18,'#ff7a59'],[19.5,'#c9477f'],[21,'#3a2a7a'],[22.5,'#10154a'],[24,'#080b28']];
+ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const at=h=>{for(let i=0;i<stops.length-1;i++){const[a,ca]=stops[i],[b,cb]=stops[i+1];if(h>=a&&h<=b){const t=(h-a)/(b-a);return hex(ca).map((v,k)=>Math.round(v+(hex(cb)[k]-v)*t));}}return hex('#080b28');};
+ const bg=document.createElement('div');bg.id='bg';for(let i=0;i<48;i++){const e=document.createElement('i');e.style.background='rgb('+at(i/2+.25)+')';bg.append(e);}
+ const f=document.createElement('div');f.id='bgf';
+ const clip=document.createElement('div');clip.id='clip';clip.append(document.getElementById('ph'));
+ const num=document.createElement('div');num.id='num';num.innerHTML='6:30<small>am</small>';
+ const ax=document.createElement('div');ax.id='axis';ax.innerHTML='<div class=line></div>';
+ for(let h=0;h<=24;h++){const t=document.createElement('div');t.className='tk'+(h%3==0?' h3':'');t.style.left=(h/24*600)+'px';ax.append(t);if(h%3==0&&h<24){const l=document.createElement('div');l.className='lb';l.style.left=(h==0?10:h/24*600)+'px';l.textContent=String(h).padStart(2,'0');ax.append(l);}}
+ const pin=document.createElement('div');pin.id='pin';const pt=document.createElement('div');pt.id='pt';ax.append(pin,pt);
+ document.body.prepend(ax);document.body.prepend(num);document.body.prepend(clip);document.body.prepend(f);document.body.prepend(bg);
+ window.setTime=(m,label)=>{const h=Math.floor(m/60),mm=m%60,h12=((h+11)%12)+1;num.innerHTML=h12+':'+String(mm).padStart(2,'0')+'<small>'+(h<12?'am':'pm')+'</small>';const x=m/1440*600;pin.style.left=x+'px';pt.textContent=String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')+(label?' '+label:'');pt.style[x>400?'right':'left']=(x>400?(600-x+14):(x+14))+'px';pt.style[x>400?'left':'right']='auto';};
+ window.setTime(390);
+}
+if(q.get('stage')==='1'){
  const st=document.createElement('style');
  st.textContent='html{background:#070a1c}body{display:block;width:500px;height:960px;padding:0;position:relative;overflow:hidden}.phone{position:absolute;left:41px;top:52px;filter:drop-shadow(0 30px 40px #000a)}#bg{position:absolute;inset:0;display:flex}#bg i{flex:1}#bgf{position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#070a1ce6 100%)}';
  document.head.append(st);

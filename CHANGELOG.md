@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. The project follows [Semantic Versioning](https://semver.org).
 
+## 0.1.11
+
+- Card settings, Look: choose the title size (small, regular, large, or your own size in pixels) and the text size
+  in the list (small, regular, large). Regular is the same as before.
+- A fresh demo that matches the new artwork: the big time and a marker on a 24-hour axis follow the time wheel.
+
 ## 0.1.10
 
 - Fixed: on a narrow phone, a row that shows its days as circles no longer pushes the menu button off the edge.

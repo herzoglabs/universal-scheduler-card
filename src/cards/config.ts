@@ -9,6 +9,12 @@ export interface CardConfig {
   /** Some devices: only schedules for these are shown. */
   entities?: string[];
   title?: string;
+  /** Size of the title: a preset, or "custom" with `title_px`. */
+  title_size: "small" | "regular" | "large" | "custom";
+  /** Title size in pixels, used when `title_size` is "custom". */
+  title_px: number;
+  /** Size of the text in the list. */
+  text_size: "small" | "regular" | "large";
   row_style: "classic" | "one_line" | "alarm";
   days: "smart" | "circles" | "text";
   show_next_run: boolean;
@@ -44,6 +50,19 @@ const bool = (v: unknown, fallback: boolean, key: string): boolean => {
   throw new Error(`"${key}" must be true or false.`);
 };
 
+const titlePx = (v: unknown): number => {
+  if (v === undefined || v === null) return 22;
+  if (typeof v === "number" && v >= 12 && v <= 48) return Math.round(v);
+  throw new Error('"title_px" must be a number from 12 to 48.');
+};
+
+/** The CSS variables a card sets from its size options. Empty for the defaults, so themes stay in charge. */
+export function sizeStyle(c: Pick<CardConfig, "title_size" | "title_px" | "text_size">): string {
+  const px = { small: 16, regular: 0, large: 28, custom: c.title_px }[c.title_size];
+  const zoom = { small: 0.9, regular: 1, large: 1.1 }[c.text_size];
+  return `${px ? `--usc-title-size:${px}px;` : ""}${zoom !== 1 ? `--usc-text-zoom:${zoom};` : ""}`;
+}
+
 /** Validate the YAML a person (or the editor) wrote. Throws a plain sentence on a mistake. */
 export function normalizeConfig(raw: unknown): CardConfig {
   if (!raw || typeof raw !== "object") throw new Error("The card configuration is missing.");
@@ -76,6 +95,14 @@ export function normalizeConfig(raw: unknown): CardConfig {
   }
   const cfg: CardConfig = {
     type: String(c.type ?? `custom:${CARD_TYPE}`),
+    title_size: oneOf(
+      c.title_size,
+      ["small", "regular", "large", "custom"],
+      "regular",
+      "title_size",
+    ),
+    title_px: titlePx(c.title_px),
+    text_size: oneOf(c.text_size, ["small", "regular", "large"], "regular", "text_size"),
     row_style: oneOf(c.row_style, ["classic", "one_line", "alarm"], "classic", "row_style"),
     days: oneOf(c.days, ["smart", "circles", "text"], "smart", "days"),
     show_next_run: bool(c.show_next_run, true, "show_next_run"),

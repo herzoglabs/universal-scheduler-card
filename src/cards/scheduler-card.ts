@@ -21,7 +21,7 @@ import type { UscEditor } from "../ui/schedule-editor";
 import "../ui/schedule-editor";
 import "./scheduler-card-editor";
 import { uscStyles } from "../ui/styles";
-import { CARD_TYPE, type CardConfig, normalizeConfig, scopeOf } from "./config";
+import { CARD_TYPE, type CardConfig, normalizeConfig, scopeOf, sizeStyle } from "./config";
 
 interface Toast {
   text: string;
@@ -300,7 +300,7 @@ export class UniversalSchedulerCard extends LitElement {
     const rows = this.rows();
     const allCount = this.visible().length;
     if (this._inlineEl) return html`<ha-card class="usc-card list">${this._inlineEl}</ha-card>`;
-    return html`<ha-card class="usc-card list">
+    return html`<ha-card class="usc-card list" style=${sizeStyle(cfg)}>
       <div class="usc-head">
         <div class="t">${icon(headIcon)}<span>${title}</span></div>
         ${
