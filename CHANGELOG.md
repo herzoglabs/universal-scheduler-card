@@ -2,6 +2,10 @@
 
 All notable changes to this project are listed here. The project follows [Semantic Versioning](https://semver.org).
 
+## 0.1.13
+
+- The GitHub account is now `herzoglabs`: updated the repository links, badges and licence line.
+
 ## 0.1.12
 
 - README: an "Open in Home Assistant" install badge, and the install steps are hidden on the Marketplace page
