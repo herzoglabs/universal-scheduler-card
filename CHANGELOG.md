@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. The project follows [Semantic Versioning](https://semver.org).
 
+## 0.1.12
+
+- README: an "Open in Home Assistant" install badge, and the install steps are hidden on the Marketplace page
+  (which has its own install button). Preparation for the HACS default catalog.
+- The validation check now runs every night, not only weekly.
+
 ## 0.1.11
 
 - Card settings, Look: choose the title size (small, regular, large, or your own size in pixels) and the text size

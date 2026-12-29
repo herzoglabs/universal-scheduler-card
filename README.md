@@ -90,14 +90,19 @@ without writing automations or YAML.
 - A current browser. The editor uses the browser's popover feature so it can sit above Home Assistant's
   dialogs (Chrome, Edge, Safari 17+, Firefox 125+).
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### HACS (custom repository)
+### Home Assistant Marketplace / HACS
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=michh88&repository=universal-scheduler-card&category=plugin)
+
+Use the badge above, or add it by hand as a custom repository:
 
 1. In HACS, open the three-dot menu, then **Custom repositories**.
 2. Add `https://github.com/michh88/universal-scheduler-card` with the type **Dashboard** (called *Lovelace* in
    older versions of HACS).
-3. Find **Universal Scheduler Card** in HACS and download it.
+3. Find **Universal Scheduler Card** in the Marketplace (or HACS) and download it.
 4. Reload your browser (hard refresh).
 
 HACS adds the resource for you.
@@ -114,6 +119,7 @@ HACS adds the resource for you.
 
 When you update the file, change the URL to `.../universal-scheduler-card.js?v=2` (and `?v=3`, and so on) so the
 browser fetches the new copy.
+<!-- ha-marketplace:exclude-end -->
 
 ## Adding the card
 

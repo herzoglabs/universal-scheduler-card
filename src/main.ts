@@ -1,7 +1,7 @@
 import "./cards/scheduler-card";
 import { CARD_TYPE } from "./cards/config";
 
-export const VERSION = "0.1.11";
+export const VERSION = "0.1.12";
 
 declare global {
   interface Window {
