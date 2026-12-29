@@ -8,8 +8,8 @@
 covers, switches, fans, scenes and more, on any dashboard, in plain language.</p>
 
 <p align="center">
-  <a href="https://github.com/michh88/universal-scheduler-card/actions/workflows/ci.yml"><img src="https://github.com/michh88/universal-scheduler-card/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/michh88/universal-scheduler-card/releases/latest"><img src="https://img.shields.io/github/v/release/michh88/universal-scheduler-card" alt="Latest release"></a>
+  <a href="https://github.com/herzoglabs/universal-scheduler-card/actions/workflows/ci.yml"><img src="https://github.com/herzoglabs/universal-scheduler-card/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/herzoglabs/universal-scheduler-card/releases/latest"><img src="https://img.shields.io/github/v/release/herzoglabs/universal-scheduler-card" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-Custom-orange.svg" alt="HACS: Custom repository"></a>
 </p>
@@ -95,12 +95,12 @@ without writing automations or YAML.
 
 ### Home Assistant Marketplace / HACS
 
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=michh88&repository=universal-scheduler-card&category=plugin)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=herzoglabs&repository=universal-scheduler-card&category=plugin)
 
 Use the badge above, or add it by hand as a custom repository:
 
 1. In HACS, open the three-dot menu, then **Custom repositories**.
-2. Add `https://github.com/michh88/universal-scheduler-card` with the type **Dashboard** (called *Lovelace* in
+2. Add `https://github.com/herzoglabs/universal-scheduler-card` with the type **Dashboard** (called *Lovelace* in
    older versions of HACS).
 3. Find **Universal Scheduler Card** in the Marketplace (or HACS) and download it.
 4. Reload your browser (hard refresh).
@@ -187,7 +187,7 @@ The editor then offers one switch, "Skip while on holiday". It is never turned o
 | A new schedule has no switch after a rename | Call the `scheduler.reload_storage` action from Developer tools. The card normally does this itself. |
 | Nothing happens when a schedule is due | Check the target device in the Scheduler component's own list. The card only creates and edits schedules; it does not run them. |
 
-For anything else, please [open an issue](https://github.com/michh88/universal-scheduler-card/issues/new/choose).
+For anything else, please [open an issue](https://github.com/herzoglabs/universal-scheduler-card/issues/new/choose).
 Say which Home Assistant, Scheduler and browser versions you use, and remove any private names or addresses from
 what you paste.
 

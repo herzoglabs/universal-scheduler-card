@@ -25,15 +25,15 @@
     "@mdi/js": "^7.4.47",
     "lit": "^3.3.3"
   },
-  "author": "michh88",
+  "author": "herzoglabs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/michh88/universal-scheduler-card.git"
+    "url": "git+https://github.com/herzoglabs/universal-scheduler-card.git"
   },
   "bugs": {
-    "url": "https://github.com/michh88/universal-scheduler-card/issues"
+    "url": "https://github.com/herzoglabs/universal-scheduler-card/issues"
   },
-  "homepage": "https://github.com/michh88/universal-scheduler-card#readme",
+  "homepage": "https://github.com/herzoglabs/universal-scheduler-card#readme",
   "keywords": [
     "home-assistant",
     "lovelace",

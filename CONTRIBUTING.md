@@ -4,7 +4,7 @@ Thanks for helping. Bug reports, ideas and pull requests are all welcome.
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/michh88/universal-scheduler-card/issues/new/choose) and include:
+Open an [issue](https://github.com/herzoglabs/universal-scheduler-card/issues/new/choose) and include:
 
 - Home Assistant, Scheduler component and card versions, and your browser.
 - What you did, what you expected, what happened.
